@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Órbita for Warframe</title>
+<meta name="description" content="Free fan-made Android app that shows what you need for your next mastery rank in Warframe.">
+<meta name="theme-color" content="#121213">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="index.html">
+<style>
+@font-face{font-family:Chakra;src:url(chakra_bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#121213;--panel:#1d1d1f;--line:#38383b;--paper:#f6f4ed;--soft:#b9b7b1;--orange:#ff7847}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--orange);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--paper);outline-offset:3px;border-radius:6px}
+img,svg{display:block;max-width:100%}
+h1,h2{font-family:Chakra,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:18px;position:relative;z-index:2}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.logo{font:700 21px Chakra,sans-serif;letter-spacing:.06em;gap:8px;margin-right:auto}
+.logo svg{width:40px;height:40px}
+.hero{position:relative;overflow:clip;border-bottom:1px solid var(--line)}
+.sky{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.first{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding-block:28px 0}
+.first p{font-size:19px;color:var(--soft);margin-block:20px 26px;max-width:44ch}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:14px;background:var(--orange);color:#1b0d06;font-weight:700;font-size:18px;text-decoration:none}
+.go:hover{background:#ff9169}
+.first .facts{font-size:15px;margin-block:14px 40px}
+.phones{display:flex;justify-content:center;height:560px;overflow:clip}
+.phone{border:7px solid #2b2b2e;border-radius:34px;background:#121213;box-shadow:0 24px 60px #000a;height:auto}
+.phones .phone{width:min(290px,62vw);flex:none;align-self:flex-start}
+.phones .phone:first-child{z-index:1}
+.phones .phone+.phone{margin:70px 0 0 -90px;filter:brightness(.85)}
+section{padding-block:clamp(56px,8vw,104px)}
+.show{display:grid;gap:clamp(40px,4vw,56px);margin-top:48px}
+.show article{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px);align-items:center}
+.show article:nth-child(even)>div:first-child{order:2}
+.show h3{font:700 clamp(23px,2.6vw,30px)/1.15 Chakra,sans-serif;margin-bottom:12px}
+.show p{color:var(--soft)}
+.crop{height:430px;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 50% 20%,#5c2a18,#241814 70%);display:flex;justify-content:center;padding-top:34px}
+.crop .phone{width:290px;align-self:flex-start}
+.band{background:var(--orange);color:#1b0d06}
+.band h2{max-width:20ch}
+.band ol{list-style:none;counter-reset:n;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.band li{counter-increment:n;border-top:2px solid #1b0d06;padding-top:16px}
+.band li::before{content:counter(n);font:700 40px/1 Chakra,sans-serif;display:block;margin-bottom:12px}
+.band p{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+.two h2{margin-bottom:20px}
+.two ul,.two ol{margin:0 0 18px;padding-left:22px;color:var(--soft)}
+.two li{margin-block:9px}
+code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--paper)}
+.quiet{color:var(--soft);font-size:15px}
+.ask{border-top:1px solid var(--line)}
+.ask h2{margin-bottom:24px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding-block:16px;min-height:56px;font-weight:700;font-size:18px}
+details p{color:var(--soft)}
+.end{background:var(--panel);text-align:center}
+.end h2{margin-bottom:24px}
+.end .quiet{margin:14px auto 0}
+footer{padding-block:32px 48px;color:var(--soft);font-size:14px}
+footer p{max-width:90ch}
+@media(max-width:820px){
+ .first,.show article,.two{grid-template-columns:1fr}
+ .show article:nth-child(even)>div:first-child{order:0}
+ .band ol{grid-template-columns:1fr}
+ .phones{height:470px}
+ .first .facts{margin-bottom:16px}
+ .sky{top:auto;height:520px}
+}
+@media(max-width:520px){nav{gap:4px 18px}.hide,.phones .phone+.phone{display:none}.phones .phone{width:290px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero">
+<svg class="sky" viewBox="0 0 1200 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><radialGradient id="sol"><stop offset="0" stop-color="#ffb27a"/><stop offset=".45" stop-color="#ff7847"/><stop offset="1" stop-color="#d9481c"/></radialGradient><radialGradient id="luz"><stop offset="0" stop-color="#ff7847" stop-opacity=".5"/><stop offset="1" stop-color="#ff7847" stop-opacity="0"/></radialGradient></defs><circle cx="483" cy="310" r="0.8" fill="#f6f4ed" opacity="0.6"/><circle cx="811" cy="490" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="136" cy="20" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="592" cy="60" r="0.8" fill="#f6f4ed" opacity="0.6"/><circle cx="1099" cy="368" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="217" cy="268" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="533" cy="278" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="634" cy="296" r="1.6" fill="#f6f4ed" opacity="0.6"/><circle cx="762" cy="88" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="794" cy="518" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="506" cy="484" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="1121" cy="307" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="1172" cy="721" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="399" cy="423" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="590" cy="441" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="477" cy="312" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="166" cy="47" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="574" cy="531" r="1.6" fill="#f6f4ed" opacity="0.6"/><circle cx="965" cy="717" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="400" cy="68" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="903" cy="282" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="892" cy="602" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="1143" cy="203" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="126" cy="725" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="1192" cy="630" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="678" cy="181" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="52" cy="43" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="169" cy="292" r="1.6" fill="#f6f4ed" opacity="0.6"/><circle cx="669" cy="18" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="658" cy="156" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="159" cy="300" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="909" cy="299" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="781" cy="613" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="1173" cy="9" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="931" cy="173" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="594" cy="585" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="424" cy="434" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="121" cy="63" r="0.8" fill="#f6f4ed" opacity="0.6"/><circle cx="345" cy="609" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="83" cy="559" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="510" cy="329" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="1083" cy="299" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="410" cy="489" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="898" cy="420" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="448" cy="431" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="876" cy="220" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="64" cy="37" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="496" cy="538" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="854" cy="267" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="105" cy="322" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="1166" cy="412" r="1.6" fill="#f6f4ed" opacity="0.6"/><circle cx="82" cy="506" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="880" cy="215" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="689" cy="303" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="645" cy="430" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="549" cy="346" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="152" cy="286" r="1.6" fill="#f6f4ed" opacity="0.6"/><circle cx="391" cy="45" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="261" cy="275" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="342" cy="704" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="1165" cy="483" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="799" cy="223" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="321" cy="13" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="237" cy="405" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="1127" cy="54" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="677" cy="575" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="900" cy="27" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="231" cy="500" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="284" cy="42" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="1071" cy="10" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="153" cy="87" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="780" cy="210" r="1.1" fill="#f6f4ed" opacity="0.4"/><circle cx="478" cy="498" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="158" cy="117" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="1049" cy="444" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="909" cy="68" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="619" cy="490" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="1143" cy="171" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="361" cy="723" r="0.8" fill="#f6f4ed" opacity="0.4"/><circle cx="1012" cy="346" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="9" cy="727" r="0.8" fill="#f6f4ed" opacity="0.25"/><circle cx="638" cy="123" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="996" cy="732" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="1077" cy="77" r="1.6" fill="#f6f4ed" opacity="0.25"/><circle cx="842" cy="300" r="1.1" fill="#f6f4ed" opacity="0.25"/><circle cx="369" cy="641" r="0.8" fill="#f6f4ed" opacity="0.6"/><circle cx="108" cy="624" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="956" cy="581" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="902" cy="627" r="1.6" fill="#f6f4ed" opacity="0.4"/><circle cx="802" cy="144" r="1.1" fill="#f6f4ed" opacity="0.6"/><circle cx="860" cy="360" r="330" fill="url(#luz)"/><ellipse cx="860" cy="360" rx="210" ry="88" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="290" ry="122" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="380" ry="160" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="480" ry="202" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="590" ry="248" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="700" ry="294" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><ellipse cx="860" cy="360" rx="820" ry="344" transform="rotate(-14 860 360)" fill="none" stroke="#f6f4ed" stroke-opacity=".16"/><circle cx="860" cy="360" r="120" fill="url(#sol)"/><circle cx="1140" cy="286" r="21" fill="#6fb1df"/><path d="M1119 286a21 21 0 0 0 42 0z" fill="#000" opacity=".28"/><circle cx="603" cy="295" r="13" fill="#d8683f"/><path d="M590 295a13 13 0 0 0 26 0z" fill="#000" opacity=".28"/><circle cx="1142" cy="468" r="32" fill="#d9a273"/><path d="M1110 468a32 32 0 0 0 64 0z" fill="#000" opacity=".28"/><circle cx="607" cy="640" r="17" fill="#2a2a2d" stroke="#48484c" stroke-width="3"/><circle cx="607" cy="640" r="17" fill="none" stroke="#ff7847" stroke-width="4" stroke-dasharray="75 107" transform="rotate(-90 607 640)"/><circle cx="672" cy="108" r="9" fill="#e9c07a"/><path d="M663 108a9 9 0 0 0 18 0z" fill="#000" opacity=".28"/><circle cx="1159" cy="627" r="24" fill="#2a2a2d" stroke="#48484c" stroke-width="3"/><circle cx="1159" cy="627" r="24" fill="none" stroke="#ff7847" stroke-width="4" stroke-dasharray="53 151" transform="rotate(-90 1159 627)"/></svg>
+<div class="wrap">
+<nav>
+<a class="logo" href="#top"><svg viewBox="20 20 68 68" aria-hidden="true"><path fill="#FF7847" d="M69.71,46.34L69.14,45.26L68.82,44.74L68.14,43.73L67.39,42.76L66.99,42.30L66.57,41.86L65.70,41.01L64.76,40.23L64.27,39.86L63.26,39.18L62.74,38.86L61.66,38.29L60.55,37.79L59.98,37.57L58.82,37.20L58.23,37.04L57.63,36.90L56.43,36.69L55.83,36.62L54.61,36.53L53.39,36.53L52.78,36.56L51.57,36.69L50.96,36.79L49.77,37.04L48.60,37.38L48.02,37.57L47.45,37.79L46.34,38.29L45.26,38.86L44.23,39.51L43.73,39.86L43.24,40.23L42.30,41.01L41.86,41.43L41.01,42.30L40.23,43.24L39.86,43.73L39.18,44.74L38.57,45.79L38.29,46.34L37.79,47.45L37.57,48.02L37.20,49.18L37.04,49.77L36.79,50.96L36.62,52.17L36.56,52.78L36.53,53.39L36.53,54.61L36.56,55.22L36.69,56.43L36.90,57.63L37.04,58.23L37.38,59.40L37.57,59.98L37.79,60.55L38.29,61.66L38.62,62.31L40.14,62.04L42.04,61.61L44.08,61.07L45.49,60.65L47.69,59.94L49.19,59.41L52.24,58.24L55.31,56.94L58.33,55.53L61.24,54.05L62.64,53.29L64.64,52.13L65.89,51.36L67.66,50.21L68.74,49.45L70.20,48.34L70.46,48.13L70.21,47.45ZM46.34,69.71L47.45,70.21L48.02,70.43L48.60,70.62L49.77,70.96L50.96,71.21L51.57,71.31L52.78,71.44L54.00,71.48L54.61,71.47L55.83,71.38L57.04,71.21L57.63,71.10L58.23,70.96L59.40,70.62L60.55,70.21L61.11,69.97L62.21,69.43L63.26,68.82L63.77,68.49L64.76,67.77L65.70,66.99L66.14,66.57L66.99,65.70L67.39,65.24L68.14,64.27L68.49,63.77L68.82,63.26L69.43,62.21L69.97,61.11L70.21,60.55L70.62,59.40L70.95,58.27L68.26,59.96L65.55,61.51L62.73,62.99L59.82,64.39L57.85,65.27L55.86,66.10L52.85,67.26L50.88,67.94L48.91,68.58L45.83,69.45Z"/><path fill="#FAF6EB" d="M26.27,66.36L26.62,66.96L26.85,67.25L27.40,67.77L27.73,68.00L28.08,68.22L28.89,68.60L29.35,68.77L30.34,69.04L30.88,69.15L32.04,69.32L33.31,69.41L33.98,69.42L35.40,69.40L37.69,69.23L40.17,68.89L41.90,68.57L44.61,67.96L47.43,67.20L50.31,66.29L53.24,65.25L55.19,64.49L58.12,63.25L60.99,61.90L63.79,60.48L65.60,59.48L68.21,57.95L70.66,56.37L72.92,54.76L74.98,53.14L76.81,51.54L78.39,49.96L78.86,49.44L79.70,48.43L80.08,47.93L80.73,46.95L81.26,46.01L81.65,45.11L81.80,44.68L81.91,44.25L82.03,43.44L82.01,42.69L81.86,41.98L81.74,41.65L81.57,41.34L81.15,40.75L80.60,40.23L79.92,39.78L79.11,39.40L78.17,39.09L77.66,38.96L76.56,38.76L75.96,38.68L74.69,38.59L73.32,38.58L71.86,38.64L69.50,38.87L67.83,39.11L66.46,39.36L67.33,40.15L67.81,40.62L68.90,41.85L70.12,41.71L71.13,41.64L72.06,41.63L73.28,41.72L73.97,41.85L74.56,42.03L75.06,42.26L75.26,42.40L75.60,42.71L75.72,42.89L75.90,43.27L75.96,43.71L75.91,44.19L75.76,44.71L75.64,44.99L75.32,45.57L74.90,46.19L74.38,46.84L73.75,47.52L72.62,48.59L71.29,49.71L69.76,50.87L68.05,52.05L66.19,53.23L64.18,54.42L62.78,55.20L60.60,56.36L59.10,57.10L56.80,58.19L54.46,59.22L52.12,60.18L49.79,61.06L47.50,61.85L45.28,62.54L43.14,63.14L41.13,63.61L39.86,63.87L38.65,64.07L36.98,64.27L35.50,64.35L34.21,64.31L33.13,64.14L32.54,63.96L32.11,63.76L31.84,63.58L31.51,63.27L31.38,63.10L31.21,62.71L31.14,62.27L31.19,61.79L31.25,61.54L31.34,61.27L31.61,60.71L32.20,59.79L33.03,58.81L34.08,57.75L35.00,56.94L34.82,55.31L34.78,54.64L34.78,53.47L33.68,54.32L32.38,55.39L30.63,56.99L29.14,58.56L28.30,59.57L27.58,60.56L27.27,61.05L26.74,61.99L26.35,62.89L26.09,63.75L25.97,64.56L25.99,65.31L26.14,66.02Z"/></svg>ÓRBITA</a>
+<a href="#instalar">Install</a>
+<a class="hide" href="#preguntas">Questions</a>
+<a href="index.html" lang="es" hreflang="es">Español</a>
+</nav>
+<main class="first" id="top">
+<div>
+<h1>What you need for your next Warframe mastery rank</h1>
+<p>Órbita reads your profile and tells you which gear, nodes and relics bring you closer to the next mastery rank. It also has a widget for your Home screen.</p>
+<a class="go" href="Orbita-2.14.apk" download>Download for Android</a>
+<p class="facts">Version 2.14, 18 MB. Android 8 or later. Free, no ads.</p>
+</div>
+<div class="phones">
+<img class="phone" src="img/inicio_en.webp" width="760" height="1600" alt="Órbita home screen with the mastery rank, progress and goals">
+<img class="phone" src="img/mapa_en.webp" width="760" height="1600" alt="Star chart drawn as a solar system, with finished planets in color">
+</div>
+</main>
+</div>
+</div>
+
+<section class="wrap">
+<h2>Stop hunting for what is left to level</h2>
+<div class="show">
+<article>
+<div><h3>821 items, with the missing ones first</h3>
+<p>Every weapon, Warframe, companion and vehicle shows its rank, the points it gives and where to get it. Filter by category or source and star your goals.</p></div>
+<div class="crop"><img class="phone" loading="lazy" src="img/arsenal_en.webp" width="760" height="1600" alt="Arsenal list with the rank and points of each item"></div>
+</article>
+<article>
+<div><h3>Which relics to open</h3>
+<p>Sorts the active relics by the Prime parts you are missing. Mark the parts you already have and the list updates.</p></div>
+<div class="crop"><img class="phone" loading="lazy" src="img/reliquias_en.webp" width="760" height="1600" alt="Relic list with the number of useful parts in each one"></div>
+</article>
+<article>
+<div><h3>The star chart at a glance</h3>
+<p>Finished planets have color. Tap one to see the nodes you have left, on the Steel Path too.</p></div>
+<div class="crop"><img class="phone" loading="lazy" src="img/mapa_en.webp" width="760" height="1600" alt="Star chart with the list of pending nodes"></div>
+</article>
+</div>
+<p class="quiet" style="margin-top:32px">The screenshots show a sample profile. Points marked with ≈ are an estimate.</p>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Ready in three steps</h2>
+<ol>
+<li><h3>Install the app</h3><p>Download the file from this page and open it on your phone.</p></li>
+<li><h3>Get your ID</h3><p>It is a 24-character code that identifies your account. The app guides you to see it on warframe.com. It is not your password, and Órbita never asks for it.</p></li>
+<li><h3>Read your profile</h3><p>It works with PC, PlayStation, Xbox, Nintendo Switch, iPhone and Android accounts. You can update every hour.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap two" id="instalar">
+<div>
+<h2>Install from this page</h2>
+<ol>
+<li>Press “Download for Android” and open the file.</li>
+<li>Android will ask you to allow installs from your browser. You can turn it off afterwards.</li>
+<li>If Android says it does not know the developer, that is because Órbita is not on Play Store yet. Install it only if you downloaded it from here.</li>
+</ol>
+<p class="quiet">In some countries Android may ask for extra steps and a one-day wait for apps from outside a store.</p>
+<p class="quiet">To update, install the new version over the old one. Your data is kept.</p>
+<details><summary>Check that the file is genuine</summary>
+<p>SHA-256 of the file:<br><code>ec43c6f34ba13e62923bfd7aea10034b1b1ba0ed3cc1e3dce2830b0a1785e9f6</code></p>
+<p>SHA-256 of the certificate:<br><code>2169c151a169c227d5a4e3e38737c68ed185e89ffc3bd3fb886415b83310c9ef</code></p>
+</details>
+</div>
+<div>
+<h2>Your data stays on your phone</h2>
+<ul>
+<li>No accounts, ads or tracking.</li>
+<li>Your ID is only sent to Warframe, when you read your profile.</li>
+<li>Error reports are voluntary and you see the text before sending them.</li>
+<li>You can delete everything from Settings.</li>
+</ul>
+<p><a href="privacidad.html#en">Read the privacy policy</a></p>
+</div>
+</section>
+
+<section class="ask" id="preguntas">
+<div class="wrap">
+<h2>Questions</h2>
+<details><summary>Is it an official app?</summary><p>No. It is made by Warframe fans, with no affiliation with or approval from Digital Extremes.</p></details>
+<details><summary>Can it affect my account?</summary><p>Órbita does not sign in to your account, does not modify the game and does not run alongside it. It only asks for your profile data with the ID. Digital Extremes has not reviewed the app, so nobody can give you a guarantee.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>No, Android only. If you play on iPhone, you can see your profile from an Android phone.</p></details>
+<details><summary>How do I report a problem?</summary><p>If the app closes, it offers to send a report. For anything else, write to <a href="mailto:orbita.app.fanframe@gmail.com">orbita.app.fanframe@gmail.com</a>.</p></details>
+</div>
+</section>
+
+<section class="end">
+<div class="wrap">
+<h2>See how close you are</h2>
+<a class="go" href="Orbita-2.14.apk" download>Download for Android</a>
+<p class="quiet">Version 2.14, 18 MB</p>
+</div>
+</section>
+
+<footer class="wrap">
+<p>Órbita is a free app made by fans. It is not an official product and it is not affiliated with, sponsored or approved by Digital Extremes Ltd. Warframe and Digital Extremes are trademarks of Digital Extremes Ltd. The names, images and other game elements belong to Digital Extremes Ltd.</p>
+<p>Gear data from WFCD, warframe-public-export-plus and the Warframe wiki, community projects.</p>
+</footer>
+</body>
+</html>
