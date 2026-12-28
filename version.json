@@ -1,14 +1,10 @@
 {
- "code": 36,
- "name": "2.16",
+ "code": 37,
+ "name": "2.17",
  "es": [
-  "Nueva sección Recursos en Arsenal: cuántos te piden y cómo farmear cada uno, con la mejor misión, por qué y qué otras sirven.",
-  "También ves las probabilidades de la tabla oficial de Warframe.",
-  "La ficha de cada equipo suma los recursos para fabricarlo."
+  "En Perfil, «Lo que más usas» muestra también tus compañeros más usados."
  ],
  "en": [
-  "New Resources section in the Arsenal: how many you need and how to farm each one, with the best mission, why, and which others work.",
-  "You can also see the chances from the official Warframe table.",
-  "Each item adds up the resources to build it."
+  "In Profile, “What you use most” now shows your most used companions too."
  ]
 }
