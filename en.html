@@ -54,10 +54,21 @@ section{padding-block:clamp(56px,8vw,104px)}
 .band li{counter-increment:n;border-top:2px solid #1b0d06;padding-top:16px}
 .band li::before{content:counter(n);font:700 40px/1 Chakra,sans-serif;display:block;margin-bottom:12px}
 .band p{margin:0}
+.band a{color:inherit;font-weight:700}
+.band a:focus-visible{outline-color:#1b0d06}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
 .two h2{margin-bottom:20px}
 .two ul,.two ol{margin:0 0 18px;padding-left:22px;color:var(--soft)}
 .two li{margin-block:9px}
+.clip{align-items:center;padding-bottom:0}
+.clip:not(:has(video)){grid-template-columns:1fr}
+.clip video{display:block;width:min(340px,100%);height:auto;aspect-ratio:9/16;margin:auto;border:7px solid #2b2b2e;border-radius:34px;background:#121213}
+.clip video:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.clip ol{list-style:none;counter-reset:n;padding:0}
+.clip li{counter-increment:n;position:relative;padding-left:52px;margin-block:20px}
+.clip li::before{content:counter(n);position:absolute;left:0;top:-4px;font:700 34px/1 Chakra,sans-serif;color:var(--orange)}
+.clip li h3{color:var(--paper)}
+.clip li p{margin:0}
 code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--paper)}
 .quiet{color:var(--soft);font-size:15px}
 .ask{border-top:1px solid var(--line)}
@@ -134,9 +145,23 @@ footer p{max-width:90ch}
 <h2>Ready in three steps</h2>
 <ol>
 <li><h3>Install the app</h3><p>Download the file from this page and open it on your phone.</p></li>
-<li><h3>Get your ID</h3><p>It is a 24-character code that identifies your account. The app guides you to see it on warframe.com. It is not your password, and Órbita never asks for it.</p></li>
+<li><h3>Get your ID</h3><p>It is a 24-character code that identifies your account. The app guides you to see it on warframe.com. It is not your password, and Órbita never asks for it. <a href="#tu-id">See the steps</a></p></li>
 <li><h3>Read your profile</h3><p>It works with PC, PlayStation, Xbox, Nintendo Switch, iPhone and Android accounts. You can update every hour.</p></li>
 </ol>
+</div>
+</section>
+
+<section class="wrap two clip" id="tu-id">
+<video controls playsinline preload="metadata" width="720" height="1280" poster="tu-id.webp" src="tu-id.mp4" lang="es" aria-label="Video with music, in Spanish: the four steps to get your ID"></video>
+<div>
+<h2>How to get your ID</h2>
+<ol>
+<li><h3>Copy the bookmark</h3><p>In Órbita, tap “Copy bookmark”. It is a line that shows your ID and sends nothing.</p></li>
+<li><h3>Create it in Chrome</h3><p>Save any page with the star in the menu and tap “Edit”. Name it “orbita”, delete the URL and paste what you copied.</p></li>
+<li><h3>Go to warframe.com</h3><p>Sign in with your main account.</p></li>
+<li><h3>Run the bookmark</h3><p>In that same tab, type “orbita” in the address bar and tap the bookmark in the list. Then tap “Open in Órbita”.</p></li>
+</ol>
+<p class="quiet">Only use the bookmark you copy from Órbita. Do not paste code that someone else gives you. The video is in Spanish and uses sample screens and a sample ID.</p>
 </div>
 </section>
 
